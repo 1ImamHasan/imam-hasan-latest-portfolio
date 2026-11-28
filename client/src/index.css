@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: change colours here only. Values are "R G B". */
+:root {
+  --bg: 245 245 243; --surface: 255 255 255; --ink: 14 17 22; --mute: 90 96 108;
+  --line: 224 224 220; --accent: 199 52 18; --accent-ink: 255 255 255;
+}
+.dark {
+  --bg: 12 14 18; --surface: 20 23 29; --ink: 236 237 240; --mute: 148 154 166;
+  --line: 38 42 50; --accent: 255 122 89; --accent-ink: 12 14 18;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-bold text-accent-ink transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink/20 px-5 py-2.5 text-sm font-bold text-ink transition hover:border-accent hover:text-accent; }
+  .card { @apply rounded-md border border-line bg-surface; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-mute; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5; }
+  .label { @apply font-mono text-xs font-medium uppercase tracking-widest text-mute; }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--line) / 0.7) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / 0.7) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
