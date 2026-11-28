@@ -3,6 +3,7 @@ import { z } from 'zod'
 import Message from '../models/Message.js'
 import { requireAdmin } from '../middleware/auth.js'
 import { messageLimiter } from '../middleware/rateLimit.js'
+import { notifyNewMessage } from '../utils/sendMail.js'
 
 const r = Router()
 
@@ -20,6 +21,8 @@ r.post('/', messageLimiter, async (req, res, next) => {
     if (data.website) return res.status(201).json({ ok: true }) // pretend success to bots
     const { name, email, subject, body } = data
     await Message.create({ name, email, subject, body })
+    // Not awaited: the visitor gets a fast reply, and an email problem never loses the saved message.
+    notifyNewMessage({ name, email, subject, body }).catch((e) => console.error('Email notification failed:', e.message))
     res.status(201).json({ ok: true })
   } catch (e) {
     next(e)

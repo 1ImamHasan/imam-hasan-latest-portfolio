@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "seed:demo": "node src/scripts/seedDemo.js",
-    "check": "node src/scripts/smokeTest.js"
+    "seed:sample": "node src/scripts/seedSample.js",
+    "check": "node src/scripts/smokeTest.js && node src/scripts/mailTest.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
