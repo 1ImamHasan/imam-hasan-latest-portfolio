@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import Seo from '../components/Seo'
+import Seo, { personSchema, siteOrigin } from '../components/Seo'
 import ProjectCard from '../components/ProjectCard'
 import { Section, Async, Stars } from '../components/ui'
 import { useSettings, useProjects, useServices, useReviews } from '../hooks'
@@ -12,10 +12,21 @@ export default function Home() {
   const reviews = useReviews()
   const profiles = [['Fiverr', s.social?.fiverr], ['Upwork', s.social?.upwork]].filter(([, u]) => u)
   const skills = s.skills?.length ? s.skills : ['React', 'Node.js', 'MongoDB', 'Tailwind CSS']
+  const url = siteOrigin()
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: s.name || 'Imam Hasan',
+      description: s.tagline,
+      ...(url && { url }),
+    },
+    personSchema(s, skills),
+  ]
 
   return (
     <>
-      <Seo description={s.tagline} />
+      <Seo description={s.tagline} image={s.photo || '/og-image.png'} jsonLd={jsonLd} />
       <section className="relative overflow-hidden border-b border-line">
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-x relative py-20 md:py-32">

@@ -1,5 +1,5 @@
 import { Download } from 'lucide-react'
-import Seo from '../components/Seo'
+import Seo, { personSchema } from '../components/Seo'
 import { Section } from '../components/ui'
 import { useSettings } from '../hooks'
 
@@ -7,7 +7,7 @@ export default function About() {
   const { data: s } = useSettings()
   return (
     <Section no="04" title={`About ${s.name}`}>
-      <Seo title="About" description={s.bio || s.tagline} />
+      <Seo title="About" description={s.bio || s.tagline} image={s.photo || '/og-image.png'} type="profile" jsonLd={personSchema(s)} />
       <div className="grid gap-10 md:grid-cols-[1fr_280px]">
         <div>
           <p className="whitespace-pre-line text-lg leading-relaxed">{s.bio || 'Bio coming soon. Add it in the admin panel under Settings.'}</p>
