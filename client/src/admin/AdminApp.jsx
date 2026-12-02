@@ -54,6 +54,7 @@ export default function AdminApp() {
 
   return (
     <div className="min-h-screen">
+      <meta name="robots" content="noindex" />
       <header className="border-b border-line">
         <div className="container-x flex h-16 items-center justify-between">
           <h1 className="text-lg font-bold">Admin</h1>

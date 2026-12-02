@@ -20,6 +20,7 @@ export default function Login() {
   }
   return (
     <div className="grid min-h-screen place-items-center p-5">
+      <meta name="robots" content="noindex" />
       <form onSubmit={submit} className="card w-full max-w-sm space-y-4 p-8">
         <h1 className="text-2xl font-bold">Admin login</h1>
         <label className="block text-sm font-bold">Email<input name="email" type="email" required autoComplete="username" className="input mt-1 font-normal" /></label>
