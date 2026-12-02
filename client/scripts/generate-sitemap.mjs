@@ -20,7 +20,7 @@ function loadDotEnv() {
 }
 
 const env = { ...loadDotEnv(), ...process.env } // real environment variables win over .env
-const site = (env.VITE_SITE_URL || 'http://localhost:5173').replace(/\/+$/, '')
+const site = (env.VITE_SITE_URL || env.URL || 'http://localhost:5173').replace(/\/+$/, '')
 const api = (env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

@@ -15,10 +15,12 @@ import Project from './models/Project.js'
 import Review from './models/Review.js'
 import Service from './models/Service.js'
 
+const allowedOrigins = env.CLIENT_ORIGIN.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean)
+
 const app = express()
 app.set('trust proxy', 1)
 app.use(helmet())
-app.use(cors({ origin: env.CLIENT_ORIGIN.split(',').map((s) => s.trim()), credentials: true }))
+app.use(cors({ origin: allowedOrigins, credentials: true }))
 app.use(express.json({ limit: '100kb' }))
 app.use(cookieParser())
 app.use(mongoSanitize())
