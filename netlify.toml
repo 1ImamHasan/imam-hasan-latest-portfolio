@@ -5,6 +5,14 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  VITE_API_PROXY = "/api"
+
+# Proxy /api/* through Netlify so auth cookies stay first-party (avoids third-party cookie blocking on F5)
+[[redirects]]
+  from = "/api/*"
+  to = "https://portfolio-api-lag4.onrender.com/api/:splat"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/*"
